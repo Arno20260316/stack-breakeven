@@ -1,0 +1,89 @@
+{
+  "id": "qdrant",
+  "slug": "qdrant",
+  "name": "Qdrant Cloud",
+  "category": "vector_db",
+  "tagline": "Dedicated vCPU/RAM/disk vector clusters with quantization (up to 32x RAM savings) and zero per-query charges.",
+  "websiteUrl": "https://qdrant.tech",
+  "pricingUrl": "https://qdrant.tech/pricing/",
+  "docsPricingUrl": "https://cloud.qdrant.io/",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Free Forever sandbox provides 0.5 vCPU, 1 GB RAM, 4 GB disk ($0/mo). Standard production clusters bill hourly by vCPU/RAM/disk via the cloud-region calculator (small clusters start ~$25-$30+/mo).",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "qdrant-idle-cluster-cost",
+      "title": "Dedicated Clusters Bill 24/7 Even When Idle",
+      "triggerSummary": "Unlike Pinecone Serverless, dedicated Qdrant Cloud clusters bill hourly for provisioned RAM/vCPU/disk regardless of query QPS.",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://qdrant.tech/pricing/"
+    }
+  ],
+  "plans": [
+    {
+      "id": "free-forever",
+      "name": "Free Forever (1 GB RAM / 4 GB Disk)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "free-1gb",
+          "label": "Free Sandbox (0.5 vCPU / 1 GB RAM / 4 GB Disk)",
+          "vcpu": 0.5,
+          "ramGb": 1,
+          "storageGb": 4,
+          "monthlyUsd": 0,
+          "notes": "Accommodates roughly ~1M 768-dim vectors."
+        }
+      ],
+      "rules": [],
+      "featureHighlights": [
+        "Zero per-query or per-vector fees",
+        "1 GB RAM / 4 GB disk free cluster without credit card"
+      ],
+      "caveats": [
+        "Limited to single-node 1 GB RAM / 4 GB disk sandbox."
+      ]
+    },
+    {
+      "id": "standard-estimate",
+      "name": "Standard Managed (Calculator Estimate)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "calculator_estimate",
+      "baseMonthlyUsd": 28,
+      "minimumMonthlySpendUsd": 28,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "qdrant-est-storage",
+          "label": "Estimated Incremental Vector Storage Footprint (Calculator Reference)",
+          "metric": "vectorStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 10,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.25,
+          "creditEligible": false,
+          "notes": "Reference sensitivity curve; actual Qdrant Cloud price depends on region, RAM ratio, and quantization."
+        }
+      ],
+      "featureHighlights": [
+        "Binary & scalar quantization can reduce RAM footprint up to 32x",
+        "Zero per-query read unit charges at high QPS"
+      ],
+      "caveats": [
+        "Qdrant does not publish a static flat rate card; exact cluster quotes vary by cloud/region on cloud.qdrant.io."
+      ]
+    }
+  ]
+}

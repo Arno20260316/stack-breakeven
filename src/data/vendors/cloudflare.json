@@ -1,0 +1,120 @@
+{
+  "id": "cloudflare",
+  "slug": "cloudflare",
+  "name": "Cloudflare (Workers & R2)",
+  "category": "compute_hosting",
+  "tagline": "Zero-egress edge compute and S3-compatible R2 object storage billed on active CPU milliseconds.",
+  "websiteUrl": "https://www.cloudflare.com",
+  "pricingUrl": "https://www.cloudflare.com/plans/",
+  "docsPricingUrl": "https://developers.cloudflare.com/workers/platform/pricing/",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Workers Paid starts at $5/mo with 10M requests and 30M CPU-ms included plus $0 egress. R2 Standard includes 10 GB-mo, 1M Class A, 10M Class B, and $0 egress.",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "cf-r2-class-a-writes",
+      "title": "R2 Class A Mutation Storms ($4.50/M)",
+      "triggerSummary": "High-frequency list/put operations on unbatched R2 buckets add Class A costs ($4.50/M after 1M free) even though egress is $0.",
+      "impactSeverity": "low",
+      "sourceUrl": "https://developers.cloudflare.com/workers/platform/pricing/"
+    }
+  ],
+  "plans": [
+    {
+      "id": "workers-paid",
+      "name": "Workers Paid + R2 Standard",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 5,
+      "minimumMonthlySpendUsd": 5,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "cf-workers-requests",
+          "label": "Workers Requests (10M included)",
+          "metric": "requestsMillions",
+          "unitLabel": "M req",
+          "includedUnits": 10,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.3,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "cf-workers-cpu-ms",
+          "label": "Workers Active CPU Time (30M ms included)",
+          "metric": "cpuMsMillions",
+          "unitLabel": "M CPU-ms",
+          "includedUnits": 30,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.02,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "cf-workers-zero-egress",
+          "label": "Public Bandwidth / Egress ($0)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "cf-r2-storage",
+          "label": "R2 Standard Storage (10 GB included)",
+          "metric": "objectStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 10,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.015,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "cf-r2-class-a",
+          "label": "R2 Class A Ops (1M included)",
+          "metric": "storageClassAMillions",
+          "unitLabel": "M ops",
+          "includedUnits": 1,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 4.5,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "cf-r2-class-b",
+          "label": "R2 Class B Ops (10M included)",
+          "metric": "storageClassBMillions",
+          "unitLabel": "M ops",
+          "includedUnits": 10,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.36,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "$0 egress across Workers, Pages static hosting, and R2",
+        "Billed on active CPU milliseconds rather than wall-clock I/O wait time",
+        "Unlimited seats on Pages and Workers Paid"
+      ],
+      "caveats": [
+        "Heavy Node.js native addons or long-running monolithic containers require Containers / VPS."
+      ]
+    }
+  ]
+}

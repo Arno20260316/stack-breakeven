@@ -1,0 +1,152 @@
+{
+  "id": "digitalocean",
+  "slug": "digitalocean",
+  "name": "DigitalOcean",
+  "category": "compute_hosting",
+  "tagline": "Predictable VPS Droplets ($0.01/GiB egress) and managed App Platform containers ($0.02/GiB egress).",
+  "websiteUrl": "https://www.digitalocean.com",
+  "pricingUrl": "https://www.digitalocean.com/pricing",
+  "docsPricingUrl": "https://www.digitalocean.com/pricing/droplets",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Basic Droplets bundle 500-2,000 GiB pooled outbound transfer with $0.01/GiB overage. App Platform containers bundle 50-250 GiB with $0.02/GiB overage.",
+  "affiliate": {
+    "hasAffiliate": true,
+    "goSlug": "digitalocean",
+    "programType": "recurring_revshare"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "do-app-platform-tight-transfer",
+      "title": "App Platform vs Droplet Transfer Gap (50 GiB vs 500 GiB)",
+      "triggerSummary": "A $5 App Platform container only includes 50 GiB egress ($0.02/GiB overage), whereas a $4 Basic Droplet includes 500 GiB ($0.01/GiB overage).",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://www.digitalocean.com/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "droplets-basic",
+      "name": "Basic Droplets (VPS)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "basic-512mb",
+          "label": "Basic 512 MiB (1 vCPU / 10 GiB SSD / 500 GiB)",
+          "vcpu": 1,
+          "ramGb": 0.5,
+          "storageGb": 10,
+          "includedEgressGb": 500,
+          "monthlyUsd": 4
+        },
+        {
+          "id": "basic-1gb",
+          "label": "Basic 1 GiB (1 vCPU / 25 GiB SSD / 1,000 GiB)",
+          "vcpu": 1,
+          "ramGb": 1,
+          "storageGb": 25,
+          "includedEgressGb": 1000,
+          "monthlyUsd": 6
+        },
+        {
+          "id": "basic-2gb",
+          "label": "Basic 2 GiB (1 vCPU / 50 GiB SSD / 2,000 GiB)",
+          "vcpu": 1,
+          "ramGb": 2,
+          "storageGb": 50,
+          "includedEgressGb": 2000,
+          "monthlyUsd": 12
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "do-droplet-egress",
+          "label": "Outbound Transfer Overage ($0.01/GiB)",
+          "metric": "egressGb",
+          "unitLabel": "GiB",
+          "includedUnits": 500,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": true,
+          "pricePerUnitUsd": 0.01,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "10x-15x cheaper egress overage ($0.01/GiB) than serverless PaaS tiers",
+        "Outbound transfer pools across active team Droplets; VPC traffic is free"
+      ],
+      "caveats": [
+        "Transfer allowance accrues hourly across the month rather than front-loaded on day 1."
+      ]
+    },
+    {
+      "id": "app-platform",
+      "name": "App Platform (Managed Containers)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "shared-512mb",
+          "label": "Shared 512 MiB (1 vCPU / 50 GiB transfer)",
+          "vcpu": 1,
+          "ramGb": 0.5,
+          "includedEgressGb": 50,
+          "monthlyUsd": 5
+        },
+        {
+          "id": "shared-1gb-fixed",
+          "label": "Shared 1 GiB Fixed (1 vCPU / 100 GiB transfer)",
+          "vcpu": 1,
+          "ramGb": 1,
+          "includedEgressGb": 100,
+          "monthlyUsd": 10
+        },
+        {
+          "id": "shared-1gb-scalable",
+          "label": "Shared 1 GiB Scalable (1 vCPU / 150 GiB transfer)",
+          "vcpu": 1,
+          "ramGb": 1,
+          "includedEgressGb": 150,
+          "monthlyUsd": 12
+        },
+        {
+          "id": "shared-2gb",
+          "label": "Shared 2 GiB (1 vCPU / 200 GiB transfer)",
+          "vcpu": 1,
+          "ramGb": 2,
+          "includedEgressGb": 200,
+          "monthlyUsd": 25
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "do-app-egress",
+          "label": "App Platform Egress Overage ($0.02/GiB)",
+          "metric": "egressGb",
+          "unitLabel": "GiB",
+          "includedUnits": 50,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": true,
+          "pricePerUnitUsd": 0.02,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Managed container builds, auto-TLS, and zero server patching"
+      ],
+      "caveats": [
+        "Includes 50-200 GiB outbound transfer per container; Dedicated Egress IP costs $25/mo."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "pinecone",
+  "slug": "pinecone",
+  "name": "Pinecone",
+  "category": "vector_db",
+  "tagline": "Managed serverless vector index with $50/mo Standard minimum floor, $0.33/GB-mo storage, and namespace-scaled Read Units.",
+  "websiteUrl": "https://www.pinecone.io",
+  "pricingUrl": "https://www.pinecone.io/pricing",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Standard serverless plan enforces a $50/mo minimum monthly usage commitment, metering storage at $0.33/GB-mo, Read Units at ~$16/M RUs, and Write Units at ~$4/M WUs (AWS us-east-1 reference).",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "pinecone-50-min-floor",
+      "title": "$50/Month Minimum Spend Floor on Standard",
+      "triggerSummary": "Even low-traffic production apps on Standard pay at least $50/mo, creating an immediate cost floor vs bundled pgvector on Supabase ($25/mo).",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://www.pinecone.io/pricing"
+    },
+    {
+      "id": "pinecone-namespace-read-units",
+      "title": "Read Units Scale With Namespace Size ($16/M RUs)",
+      "triggerSummary": "Queries consume 1 RU per GB of searched namespace (min 0.25 RU/query), making unpartitioned large namespaces expensive at high QPS.",
+      "impactSeverity": "high",
+      "sourceUrl": "https://www.pinecone.io/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "standard",
+      "name": "Standard Serverless ($50/mo Min)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 50,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "pinecone-storage",
+          "label": "Vector Index Storage ($0.33/GB-mo)",
+          "metric": "vectorStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.33,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "pinecone-read-units",
+          "label": "Read Units (~$16/M RUs)",
+          "metric": "vectorReadUnitsMillions",
+          "unitLabel": "M RUs",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 16,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "pinecone-write-units",
+          "label": "Write Units (~$4/M WUs)",
+          "metric": "vectorWriteUnitsMillions",
+          "unitLabel": "M WUs",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 4,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Zero cluster RAM capacity management as cold namespaces grow",
+        "$50/mo minimum applies toward metered storage, reads, and writes"
+      ],
+      "caveats": [
+        "RU and WU rates vary slightly across cloud providers and regions (AWS us-east-1 shown as reference)."
+      ]
+    }
+  ]
+}

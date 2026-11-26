@@ -1,0 +1,165 @@
+{
+  "id": "neon",
+  "slug": "neon",
+  "name": "Neon",
+  "category": "database",
+  "tagline": "Scale-to-zero serverless Postgres billed by CU-hour ($0.106 Launch / $0.222 Scale) and storage ($0.35/GB-mo).",
+  "websiteUrl": "https://neon.com",
+  "pricingUrl": "https://neon.com/pricing",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Launch has $0 base fee, $0.106/CU-hr (1 CU ≈ 1 vCPU / 4 GB RAM), $0.35/GB-mo storage, $0.20/GB-mo history, and 500 GB egress + $0.10/GB overage. Scale charges $0.222/CU-hr.",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "neon-always-on-crossover",
+      "title": "24/7 Active Traffic Loses Scale-to-Zero Advantage",
+      "triggerSummary": "1 CU running 730 hrs/mo costs $77.38/mo on Launch ($0.106/CU-hr) or $162.06/mo on Scale — crossing over fixed-instance Postgres.",
+      "impactSeverity": "high",
+      "sourceUrl": "https://neon.com/pricing"
+    },
+    {
+      "id": "neon-storage-and-history",
+      "title": "Storage ($0.35/GB-mo) + Branch History ($0.20/GB-mo)",
+      "triggerSummary": "Storage rate is ~2.8x higher per GB than Supabase Pro overage ($0.125/GB) once datasets grow past a few dozen GB.",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://neon.com/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "launch",
+      "name": "Launch (Pay-As-You-Go)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "compute_hourly",
+          "id": "neon-launch-compute",
+          "label": "Compute (1 CU ≈ 1 vCPU / 4 GB RAM @ $0.106/CU-hr)",
+          "hoursMetric": "activeHoursPerMonth",
+          "unitsMetric": "computeUnits",
+          "includedCuHours": 0,
+          "pricePerCuHourUsd": 0.106,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "neon-launch-storage",
+          "label": "Postgres Storage ($0.35/GB-mo)",
+          "metric": "databaseStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.35,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "neon-launch-history",
+          "label": "Instant Restore & History Storage ($0.20/GB-mo)",
+          "metric": "historyStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.2,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "neon-launch-egress",
+          "label": "Public Egress (500 GB included)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 500,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.1,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "$0 monthly base fee; auto-suspends to $0 compute after 5 min idle",
+        "500 GB public egress included per project",
+        "Up to 16 CU (64 GB RAM) and 7-day restore history"
+      ],
+      "caveats": [
+        "Continuous traffic preventing 5-minute idle windows converts compute to 730-hour billing."
+      ]
+    },
+    {
+      "id": "scale",
+      "name": "Scale (SOC 2 / HIPAA / SLAs)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "compute_hourly",
+          "id": "neon-scale-compute",
+          "label": "Compute ($0.222/CU-hr)",
+          "hoursMetric": "activeHoursPerMonth",
+          "unitsMetric": "computeUnits",
+          "includedCuHours": 0,
+          "pricePerCuHourUsd": 0.222,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "neon-scale-storage",
+          "label": "Postgres Storage ($0.35/GB-mo)",
+          "metric": "databaseStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.35,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "neon-scale-history",
+          "label": "Instant Restore & History Storage ($0.20/GB-mo)",
+          "metric": "historyStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.2,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "neon-scale-egress",
+          "label": "Public Egress (500 GB included)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 500,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.1,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Up to 56 CU (224 GB RAM), 30-day history, SOC 2 / HIPAA, and Private Link"
+      ],
+      "caveats": [
+        "CU-hour price more than doubles compared to Launch ($0.222 vs $0.106)."
+      ]
+    }
+  ]
+}

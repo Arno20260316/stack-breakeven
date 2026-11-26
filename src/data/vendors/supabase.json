@@ -1,0 +1,172 @@
+{
+  "id": "supabase",
+  "slug": "supabase",
+  "name": "Supabase",
+  "category": "database",
+  "tagline": "Managed Postgres + Auth + pgvector + Storage with $10 compute credit and 100k MAU on Pro.",
+  "websiteUrl": "https://supabase.com",
+  "pricingUrl": "https://supabase.com/pricing",
+  "docsPricingUrl": "https://supabase.com/docs/guides/platform/billing-on-supabase",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Pro is $25/mo org fee with $10 compute credit (covering Micro 1 GB RAM). Includes 100k MAU ($0.00325/MAU), 8 GB disk ($0.125/GB-mo), 250 GB uncached egress ($0.09/GB), 250 GB cached egress ($0.03/GB), and 100 GB storage ($0.0213/GB).",
+  "affiliate": {
+    "hasAffiliate": true,
+    "goSlug": "supabase",
+    "programType": "recurring_revshare"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "supabase-disk-auto-expand",
+      "title": "Auto-Scaling Disks Never Auto-Shrink",
+      "triggerSummary": "Database disks auto-expand at 90% utilization ($0.125/GB-mo beyond 8 GB) and do not shrink automatically after deleting vectors or logs.",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://supabase.com/docs/guides/platform/billing-on-supabase"
+    },
+    {
+      "id": "supabase-pgvector-ram-jump",
+      "title": "pgvector HNSW Index RAM Tier Jump ($10 -> $60 -> $110 -> $210)",
+      "triggerSummary": "Moving from Micro (1 GB, covered by credit) to Medium (4 GB, $60/mo) or Large (8 GB, $110/mo) for HNSW vector performance multiplies monthly compute cost.",
+      "impactSeverity": "high",
+      "sourceUrl": "https://supabase.com/pricing"
+    },
+    {
+      "id": "supabase-spend-cap-pause",
+      "title": "Default Spend Cap Blocks Traffic at Quota",
+      "triggerSummary": "Spend Cap is on by default on Pro, blocking overages until disabled; disabling it opens uncapped $0.09/GB uncached egress bills.",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://supabase.com/docs/guides/platform/billing-on-supabase"
+    }
+  ],
+  "plans": [
+    {
+      "id": "pro",
+      "name": "Pro Plan ($25/mo + Compute Tier)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 25,
+      "minimumMonthlySpendUsd": 25,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 10,
+      "computeTiers": [
+        {
+          "id": "micro",
+          "label": "Micro (Shared CPU / 1 GB RAM)",
+          "vcpu": 1,
+          "ramGb": 1,
+          "monthlyUsd": 10,
+          "notes": "Fully offset by $10 org compute credit; recommended max 10 GB DB."
+        },
+        {
+          "id": "small",
+          "label": "Small (Shared CPU / 2 GB RAM)",
+          "vcpu": 1,
+          "ramGb": 2,
+          "monthlyUsd": 15,
+          "notes": "Net $5/mo after $10 org compute credit; recommended max 50 GB DB."
+        },
+        {
+          "id": "medium",
+          "label": "Medium (Shared CPU / 4 GB RAM)",
+          "vcpu": 1,
+          "ramGb": 4,
+          "monthlyUsd": 60,
+          "notes": "Net $50/mo after $10 org compute credit; recommended max 100 GB DB."
+        },
+        {
+          "id": "large",
+          "label": "Large (2 Dedicated vCPU / 8 GB RAM)",
+          "vcpu": 2,
+          "ramGb": 8,
+          "monthlyUsd": 110,
+          "notes": "Recommended max 200 GB DB."
+        },
+        {
+          "id": "xl",
+          "label": "XL (4 Dedicated vCPU / 16 GB RAM)",
+          "vcpu": 4,
+          "ramGb": 16,
+          "monthlyUsd": 210,
+          "notes": "Recommended max 500 GB DB."
+        },
+        {
+          "id": "2xl",
+          "label": "2XL (8 Dedicated vCPU / 32 GB RAM)",
+          "vcpu": 8,
+          "ramGb": 32,
+          "monthlyUsd": 410,
+          "notes": "Recommended max 1 TB DB."
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "supabase-mau",
+          "label": "Auth MAUs (100,000 included)",
+          "metric": "mau",
+          "unitLabel": "MAU",
+          "includedUnits": 100000,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.00325,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "supabase-db-disk",
+          "label": "Database Disk (8 GB included)",
+          "metric": "databaseStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 8,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.125,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "supabase-egress",
+          "label": "Uncached Egress (250 GB included)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 250,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.09,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "supabase-cached-egress",
+          "label": "Cached Egress (250 GB included)",
+          "metric": "cachedEgressGb",
+          "unitLabel": "GB",
+          "includedUnits": 250,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.03,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "supabase-file-storage",
+          "label": "File Storage (100 GB included)",
+          "metric": "objectStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 100,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.0213,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "100,000 Auth MAUs included ($0.00325/MAU after) — dramatically undercuts standalone Auth SaaS",
+        "$10 monthly compute credit offsets first Micro instance",
+        "Native pgvector co-located with relational data and RLS"
+      ],
+      "caveats": [
+        "Additional projects require separate compute instance billing beyond the single $10 org credit."
+      ]
+    }
+  ]
+}

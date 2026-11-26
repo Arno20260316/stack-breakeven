@@ -1,0 +1,110 @@
+{
+  "id": "vultr",
+  "slug": "vultr",
+  "name": "Vultr",
+  "category": "compute_hosting",
+  "tagline": "Cloud Compute & High Frequency NVMe VPS with 2 TB global account bandwidth pool + $0.01/GB overage.",
+  "websiteUrl": "https://www.vultr.com",
+  "pricingUrl": "https://www.vultr.com/pricing/",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Regular ($5/mo, 1 vCPU/1 GB RAM/25 GB SSD/1 TB) and High Frequency ($6/mo, 1 vCPU/1 GB RAM/32 GB NVMe/1 TB) plus 2 TB free monthly account-level pooled outbound bandwidth and $0.01/GB overage.",
+  "affiliate": {
+    "hasAffiliate": true,
+    "goSlug": "vultr",
+    "programType": "recurring_revshare"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "vultr-hourly-accrual",
+      "title": "Hourly Bandwidth Accrual on Short-Lived Spikes",
+      "triggerSummary": "Vultr accrues monthly bandwidth quotas hourly across 672-730 hours; a short burst on a newly created node can trigger hourly overages.",
+      "impactSeverity": "low",
+      "sourceUrl": "https://www.vultr.com/pricing/"
+    }
+  ],
+  "plans": [
+    {
+      "id": "cloud-compute-regular",
+      "name": "Cloud Compute Regular",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "vc2-1c-1gb",
+          "label": "Regular 1 vCPU / 1 GB RAM / 25 GB SSD (+1 TB)",
+          "vcpu": 1,
+          "ramGb": 1,
+          "storageGb": 25,
+          "includedEgressGb": 1000,
+          "monthlyUsd": 5
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "vultr-egress-regular",
+          "label": "Outbound Bandwidth Overage (1 TB node + 2 TB account pool)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 1000,
+          "accountPoolBonusUnits": 2000,
+          "useComputeTierEgressAllowance": true,
+          "pricePerUnitUsd": 0.01,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "2 TB free account-level outbound pool stacked on top of node bandwidth",
+        "Flat $0.01/GB overage rate across standard Cloud Compute"
+      ],
+      "caveats": [
+        "Cheaper $2.50/mo plan is IPv6-only; $5/mo is the baseline IPv4 tier."
+      ]
+    },
+    {
+      "id": "high-frequency",
+      "name": "High Frequency NVMe",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "vhf-1c-1gb",
+          "label": "High Frequency 1 vCPU / 1 GB RAM / 32 GB NVMe (+1 TB)",
+          "vcpu": 1,
+          "ramGb": 1,
+          "storageGb": 32,
+          "includedEgressGb": 1000,
+          "monthlyUsd": 6
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "vultr-egress-hf",
+          "label": "Outbound Bandwidth Overage (1 TB node + 2 TB account pool)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 1000,
+          "accountPoolBonusUnits": 2000,
+          "useComputeTierEgressAllowance": true,
+          "pricePerUnitUsd": 0.01,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "3 GHz+ Xeon CPUs and NVMe SSDs ideal for self-hosted Qdrant or Postgres"
+      ],
+      "caveats": [
+        "Self-managed OS, backups, and TLS require user or IaC automation."
+      ]
+    }
+  ]
+}

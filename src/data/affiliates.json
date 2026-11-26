@@ -1,0 +1,69 @@
+{
+  "partners": [
+    {
+      "slug": "supabase",
+      "vendorSlug": "supabase",
+      "displayName": "Supabase",
+      "destinationUrl": "https://supabase.com/pricing",
+      "status": "direct_fallback",
+      "programSummary": "Postgres + Auth + pgvector + Storage partner slot (configure live affiliate URL before production launch).",
+      "utmSource": "stackbreakeven",
+      "utmMedium": "atlas",
+      "utmCampaign": "go_supabase",
+      "disclosureText": "Partner link disclosure: StackBreakEven may earn a commission if you sign up through partner links, at zero additional cost to you.",
+      "lastCheckedAt": "2026-11-26"
+    },
+    {
+      "slug": "railway",
+      "vendorSlug": "railway",
+      "displayName": "Railway",
+      "destinationUrl": "https://railway.com/pricing",
+      "status": "direct_fallback",
+      "programSummary": "Per-second container & database hosting partner slot (configure live affiliate URL before production launch).",
+      "utmSource": "stackbreakeven",
+      "utmMedium": "atlas",
+      "utmCampaign": "go_railway",
+      "disclosureText": "Partner link disclosure: StackBreakEven may earn a commission if you sign up through partner links, at zero additional cost to you.",
+      "lastCheckedAt": "2026-11-26"
+    },
+    {
+      "slug": "cloudways",
+      "vendorSlug": "cloudways",
+      "displayName": "Cloudways",
+      "destinationUrl": "https://www.cloudways.com/en/pricing.php",
+      "status": "direct_fallback",
+      "programSummary": "Managed DigitalOcean & Vultr hosting partner slot (configure live affiliate URL before production launch).",
+      "utmSource": "stackbreakeven",
+      "utmMedium": "atlas",
+      "utmCampaign": "go_cloudways",
+      "disclosureText": "Partner link disclosure: StackBreakEven may earn a commission if you sign up through partner links, at zero additional cost to you.",
+      "lastCheckedAt": "2026-11-26"
+    },
+    {
+      "slug": "digitalocean",
+      "vendorSlug": "digitalocean",
+      "displayName": "DigitalOcean",
+      "destinationUrl": "https://www.digitalocean.com/pricing",
+      "status": "direct_fallback",
+      "programSummary": "Droplets & App Platform infrastructure partner slot (configure live affiliate URL before production launch).",
+      "utmSource": "stackbreakeven",
+      "utmMedium": "atlas",
+      "utmCampaign": "go_digitalocean",
+      "disclosureText": "Partner link disclosure: StackBreakEven may earn a commission if you sign up through partner links, at zero additional cost to you.",
+      "lastCheckedAt": "2026-11-26"
+    },
+    {
+      "slug": "vultr",
+      "vendorSlug": "vultr",
+      "displayName": "Vultr",
+      "destinationUrl": "https://www.vultr.com/pricing/",
+      "status": "direct_fallback",
+      "programSummary": "Cloud Compute & High Frequency NVMe VPS partner slot (configure live affiliate URL before production launch).",
+      "utmSource": "stackbreakeven",
+      "utmMedium": "atlas",
+      "utmCampaign": "go_vultr",
+      "disclosureText": "Partner link disclosure: StackBreakEven may earn a commission if you sign up through partner links, at zero additional cost to you.",
+      "lastCheckedAt": "2026-11-26"
+    }
+  ]
+}

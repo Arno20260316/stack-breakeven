@@ -1,0 +1,143 @@
+{
+  "id": "planetscale",
+  "slug": "planetscale",
+  "name": "PlanetScale",
+  "category": "database",
+  "tagline": "Resource-based Postgres & Vitess MySQL clusters (Single-node $5+ or 3-node HA $15-$39+).",
+  "websiteUrl": "https://planetscale.com",
+  "pricingUrl": "https://planetscale.com/pricing",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Base plan uses PS-5 ($5 single / $15 3-node HA) and PS-10 ($10 single ARM / $39 Vitess 3-node HA) with 10 GB included storage (~$0.50/GB-mo overage) and 100 GB egress ($0.06/GB overage).",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "planetscale-ha-3x-multiplier",
+      "title": "3-Node HA Multiplies Base Compute & Storage Costs",
+      "triggerSummary": "High-availability Vitess/Postgres clusters provision 3 nodes across AZs (e.g. PS-10 jumps from $10 single-node to $39/mo 3-node HA).",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://planetscale.com/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "postgres-single-node",
+      "name": "Base Single-Node (Non-HA)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "ps-5-single",
+          "label": "PS-5 Single-Node (1/16 vCPU / 512 MB RAM / 10 GB)",
+          "vcpu": 0.0625,
+          "ramGb": 0.5,
+          "monthlyUsd": 5
+        },
+        {
+          "id": "ps-10-single-arm",
+          "label": "PS-10 Single-Node ARM (1/8 vCPU / 1 GB RAM / 10 GB)",
+          "vcpu": 0.125,
+          "ramGb": 1,
+          "monthlyUsd": 10
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "ps-single-storage",
+          "label": "Cluster Storage (10 GB included, ~$0.50/GB-mo)",
+          "metric": "databaseStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 10,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.5,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "ps-single-egress",
+          "label": "Egress Bandwidth (100 GB included)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 100,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.06,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Predictable fixed monthly cluster SKUs without per-row-read surprise bills",
+        "10 GB initial storage and 100 GB baseline egress included"
+      ],
+      "caveats": [
+        "Single-node non-HA is suited to dev or non-critical workloads; production HA uses 3-node clusters."
+      ]
+    },
+    {
+      "id": "vitess-ha-3node",
+      "name": "Base 3-Node HA Cluster",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "ps-5-ha",
+          "label": "PS-5 HA 3-Node (1/16 vCPU / 512 MB RAM / 10 GB)",
+          "vcpu": 0.0625,
+          "ramGb": 0.5,
+          "monthlyUsd": 15
+        },
+        {
+          "id": "ps-10-ha",
+          "label": "PS-10 HA 3-Node (1/8 vCPU / 1 GB RAM / 10 GB)",
+          "vcpu": 0.125,
+          "ramGb": 1,
+          "monthlyUsd": 39
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "ps-ha-storage",
+          "label": "Cluster Storage (10 GB included, ~$0.50/GB-mo)",
+          "metric": "databaseStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 10,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.5,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "ps-ha-egress",
+          "label": "Egress Bandwidth (100 GB included)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 100,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.06,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "3-node Multi-AZ failover built into baseline HA pricing"
+      ],
+      "caveats": [
+        "Storage overage applies across network-attached volumes; regional rates vary slightly."
+      ]
+    }
+  ]
+}

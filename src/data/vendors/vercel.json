@@ -1,0 +1,102 @@
+{
+  "id": "vercel",
+  "slug": "vercel",
+  "name": "Vercel",
+  "category": "compute_hosting",
+  "tagline": "Frontend cloud with Fluid Compute active CPU billing and Fast Data Transfer overages.",
+  "websiteUrl": "https://vercel.com",
+  "pricingUrl": "https://vercel.com/pricing",
+  "docsPricingUrl": "https://vercel.com/docs/pricing/networking",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Pro includes $20/mo usage credit per deploying seat and 1 TB Fast Data Transfer on the base Flat Rate CDN tier; on-demand Fast Data Transfer overage starts at $0.15/GB.",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "vercel-egress-spike",
+      "title": "On-Demand Fast Data Transfer ($0.15/GB)",
+      "triggerSummary": "Exceeding the 1 TB base allowance on on-demand billing or surpassing top Flat Rate CDN tiers triggers $0.15/GB data transfer charges.",
+      "impactSeverity": "high",
+      "sourceUrl": "https://vercel.com/pricing"
+    },
+    {
+      "id": "vercel-pro-no-free-compute",
+      "title": "No Separate Free Compute Quota on Pro",
+      "triggerSummary": "Unlike Hobby (4 Active CPU hrs / 360 GB-hrs), Pro meters Fluid Compute from the first unit against your $20 monthly credit.",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://vercel.com/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "pro-ondemand",
+      "name": "Pro (On-Demand Egress & Fluid Compute)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 20,
+      "minimumMonthlySpendUsd": 20,
+      "includedUsageCreditUsd": 20,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "threshold_addon",
+          "id": "vercel-pro-seats",
+          "label": "Deploying Team Seats ($20/seat, 1st seat via base min)",
+          "metric": "seats",
+          "unitLabel": "seat",
+          "includedCount": 1,
+          "pricePerExtraUnitUsd": 20,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "vercel-fast-data-transfer",
+          "label": "Fast Data Transfer (beyond 1 TB included)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 1000,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.15,
+          "creditEligible": true
+        },
+        {
+          "kind": "linear_overage",
+          "id": "vercel-fluid-active-cpu",
+          "label": "Fluid Compute Active CPU",
+          "metric": "fluidActiveCpuHours",
+          "unitLabel": "CPU-hr",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.128,
+          "creditEligible": true
+        },
+        {
+          "kind": "linear_overage",
+          "id": "vercel-fluid-memory",
+          "label": "Fluid Compute Provisioned Memory",
+          "metric": "fluidProvisionedMemoryGbHours",
+          "unitLabel": "GB-hr",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.0106,
+          "creditEligible": true
+        }
+      ],
+      "featureHighlights": [
+        "1 TB base Fast Data Transfer included with Pro",
+        "$20/mo usage credit applied to metered infrastructure",
+        "Fluid Compute pauses CPU billing during network/DB I/O waits"
+      ],
+      "caveats": [
+        "Per-seat $20/mo charge multiplies directly with deploying team members.",
+        "Optional Flat Rate CDN add-on tiers ($20/$100/$300 for 50 TB buckets) cap bandwidth spikes up to request ceilings."
+      ]
+    }
+  ]
+}

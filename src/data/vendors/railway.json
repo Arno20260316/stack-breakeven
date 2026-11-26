@@ -1,0 +1,154 @@
+{
+  "id": "railway",
+  "slug": "railway",
+  "name": "Railway",
+  "category": "compute_hosting",
+  "tagline": "Per-second container & database platform with $0.05/GB egress and flexible usage credits.",
+  "websiteUrl": "https://railway.com",
+  "pricingUrl": "https://railway.com/pricing",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Hobby ($5/mo min w/ $5 credit) and Pro ($20/mo min w/ $20 credit) meter vCPU at $0.00000772/s (~$20/mo), RAM at $0.00000386/GB-s (~$10/GB-mo), Volume at $0.00000006/GB-s (~$0.15/GB-mo), and Egress at $0.05/GB.",
+  "affiliate": {
+    "hasAffiliate": true,
+    "goSlug": "railway",
+    "programType": "recurring_revshare"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "railway-egress-at-scale",
+      "title": "Unbundled $0.05/GB Network Egress",
+      "triggerSummary": "Unlike VPS tiers with 1-2 TB included bandwidth, every GB of outbound Railway traffic draws directly against usage credits at $0.05/GB.",
+      "impactSeverity": "high",
+      "sourceUrl": "https://railway.com/pricing"
+    },
+    {
+      "id": "railway-always-on-ram",
+      "title": "Idle-Wait Memory Retention (~$10/GB-mo)",
+      "triggerSummary": "Always-on containers hold RAM 24/7 unless App Sleeping is enabled, costing ~$10/GB-mo + ~$20/vCPU-mo at full utilization.",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://railway.com/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "hobby",
+      "name": "Hobby ($5 Min + $5 Credit)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 5,
+      "minimumMonthlySpendUsd": 5,
+      "includedUsageCreditUsd": 5,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "per_second_resource",
+          "id": "railway-hobby-vcpu",
+          "label": "Active vCPU ($0.00000772/vCPU-s)",
+          "metric": "vcpuCount",
+          "hoursMetric": "activeHoursPerMonth",
+          "pricePerUnitSecondUsd": 0.00000772,
+          "creditEligible": true
+        },
+        {
+          "kind": "per_second_resource",
+          "id": "railway-hobby-ram",
+          "label": "Memory RAM ($0.00000386/GB-s)",
+          "metric": "ramGb",
+          "hoursMetric": "activeHoursPerMonth",
+          "pricePerUnitSecondUsd": 0.00000386,
+          "creditEligible": true
+        },
+        {
+          "kind": "per_second_resource",
+          "id": "railway-hobby-volume",
+          "label": "Persistent Volume ($0.00000006/GB-s)",
+          "metric": "volumeStorageGb",
+          "fixedHoursPerMonth": 730,
+          "pricePerUnitSecondUsd": 0.00000006,
+          "creditEligible": true
+        },
+        {
+          "kind": "linear_overage",
+          "id": "railway-hobby-egress",
+          "label": "Outbound Network Egress",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.05,
+          "creditEligible": true
+        }
+      ],
+      "featureHighlights": [
+        "$5/mo minimum includes $5 usage credit",
+        "Free build CPU, memory, and image storage",
+        "Up to 5 GB volume storage and 7-day logs"
+      ],
+      "caveats": [
+        "Hard volume cap at 5 GB on Hobby; production teams require Pro."
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro ($20 Min + $20 Credit)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 20,
+      "minimumMonthlySpendUsd": 20,
+      "includedUsageCreditUsd": 20,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "per_second_resource",
+          "id": "railway-pro-vcpu",
+          "label": "Active vCPU ($0.00000772/vCPU-s)",
+          "metric": "vcpuCount",
+          "hoursMetric": "activeHoursPerMonth",
+          "pricePerUnitSecondUsd": 0.00000772,
+          "creditEligible": true
+        },
+        {
+          "kind": "per_second_resource",
+          "id": "railway-pro-ram",
+          "label": "Memory RAM ($0.00000386/GB-s)",
+          "metric": "ramGb",
+          "hoursMetric": "activeHoursPerMonth",
+          "pricePerUnitSecondUsd": 0.00000386,
+          "creditEligible": true
+        },
+        {
+          "kind": "per_second_resource",
+          "id": "railway-pro-volume",
+          "label": "Persistent Volume ($0.00000006/GB-s)",
+          "metric": "volumeStorageGb",
+          "fixedHoursPerMonth": 730,
+          "pricePerUnitSecondUsd": 0.00000006,
+          "creditEligible": true
+        },
+        {
+          "kind": "linear_overage",
+          "id": "railway-pro-egress",
+          "label": "Outbound Network Egress",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 0,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.05,
+          "creditEligible": true
+        }
+      ],
+      "featureHighlights": [
+        "Unlimited workspace seats included in $20 minimum",
+        "Up to 1 TB volume storage and 30-day log history",
+        "99.99% availability target"
+      ],
+      "caveats": [
+        "Usage credit offsets metered resources; sustained 24/7 services with heavy egress quickly pass $20."
+      ]
+    }
+  ]
+}

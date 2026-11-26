@@ -1,0 +1,76 @@
+{
+  "id": "clerk",
+  "slug": "clerk",
+  "name": "Clerk",
+  "category": "auth",
+  "tagline": "Drop-in Auth billed per Monthly Retained User ($0.02/MRU above 50k) plus $75/mo per extra Enterprise SSO connection.",
+  "websiteUrl": "https://clerk.com",
+  "pricingUrl": "https://clerk.com/pricing",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Pro is $25/mo ($20/mo annual) including 50,000 MRUs ($0.02/MRU overage) and 1 Enterprise SSO connection ($75/mo per additional connection).",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "clerk-50k-cliff",
+      "title": "6x Higher Per-User Overage Than Supabase ($0.02 vs $0.00325)",
+      "triggerSummary": "Once an app passes 50,000 MRUs, Clerk adds $20 per 1,000 additional users vs $3.25 per 1,000 MAUs on Supabase Pro.",
+      "impactSeverity": "high",
+      "sourceUrl": "https://clerk.com/pricing"
+    },
+    {
+      "id": "clerk-b2b-sso-addon",
+      "title": "Enterprise SSO Connection Tax ($75/connection/mo)",
+      "triggerSummary": "Pro includes 1 Enterprise SSO connection; onboarding 20 B2B customers needing SAML adds $1,425/mo in connection fees alone.",
+      "impactSeverity": "high",
+      "sourceUrl": "https://clerk.com/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "pro",
+      "name": "Pro Plan ($25/mo + $0.02/MRU > 50k)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 25,
+      "minimumMonthlySpendUsd": 25,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "clerk-mru-overage",
+          "label": "Monthly Retained Users (50,000 MRU included)",
+          "metric": "mau",
+          "unitLabel": "MRU",
+          "includedUnits": 50000,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.02,
+          "creditEligible": false,
+          "notes": "Clerk counts Monthly Retained Users (returning >= 1 day after signup), filtering day-1 sign-up bounce."
+        },
+        {
+          "kind": "threshold_addon",
+          "id": "clerk-extra-sso",
+          "label": "Additional Enterprise SSO Connections (1 included)",
+          "metric": "enterpriseSsoConnections",
+          "unitLabel": "connection",
+          "includedCount": 1,
+          "pricePerExtraUnitUsd": 75,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "50,000 MRUs included before overages kick in",
+        "MRU definition excludes single-day bounced signups"
+      ],
+      "caveats": [
+        "Volume discounts apply at larger enterprise MRU tiers beyond baseline $0.02/MRU."
+      ]
+    }
+  ]
+}

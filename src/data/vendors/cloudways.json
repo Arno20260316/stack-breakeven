@@ -1,0 +1,159 @@
+{
+  "id": "cloudways",
+  "slug": "cloudways",
+  "name": "Cloudways",
+  "category": "managed_paas",
+  "tagline": "Managed cloud layer over DigitalOcean and Vultr with predictable 1-5 TB bundled bandwidth.",
+  "websiteUrl": "https://www.cloudways.com",
+  "pricingUrl": "https://www.cloudways.com/en/pricing.php",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Managed DigitalOcean Standard tiers start at $11/mo (1 GB / 1 TB) through $88/mo (8 GB / 5 TB) with $0.02/GB overage; Managed Vultr HF starts at $16/mo (1 GB / 1 TB) with $0.01/GB overage in NA/EU.",
+  "affiliate": {
+    "hasAffiliate": true,
+    "goSlug": "cloudways",
+    "programType": "recurring_revshare"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "cloudways-region-bandwidth-variance",
+      "title": "Provider & Region Bandwidth Overage Spread",
+      "triggerSummary": "Managed DO overages bill at $0.02/GB, while Managed Vultr is $0.01/GB in NA/EU but higher in select APAC data centers.",
+      "impactSeverity": "low",
+      "sourceUrl": "https://www.cloudways.com/en/pricing.php"
+    }
+  ],
+  "plans": [
+    {
+      "id": "managed-digitalocean-standard",
+      "name": "Managed DigitalOcean (Standard)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "cw-do-1gb",
+          "label": "1 GB RAM / 1 vCPU / 25 GB / 1 TB Transfer",
+          "vcpu": 1,
+          "ramGb": 1,
+          "storageGb": 25,
+          "includedEgressGb": 1000,
+          "monthlyUsd": 11
+        },
+        {
+          "id": "cw-do-2gb",
+          "label": "2 GB RAM / 1 vCPU / 50 GB / 2 TB Transfer",
+          "vcpu": 1,
+          "ramGb": 2,
+          "storageGb": 50,
+          "includedEgressGb": 2000,
+          "monthlyUsd": 24
+        },
+        {
+          "id": "cw-do-4gb",
+          "label": "4 GB RAM / 2 vCPU / 80 GB / 4 TB Transfer",
+          "vcpu": 2,
+          "ramGb": 4,
+          "storageGb": 80,
+          "includedEgressGb": 4000,
+          "monthlyUsd": 46
+        },
+        {
+          "id": "cw-do-8gb",
+          "label": "8 GB RAM / 4 vCPU / 160 GB / 5 TB Transfer",
+          "vcpu": 4,
+          "ramGb": 8,
+          "storageGb": 160,
+          "includedEgressGb": 5000,
+          "monthlyUsd": 88
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "cw-do-egress",
+          "label": "Bandwidth Overage ($0.02/GB)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 1000,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": true,
+          "pricePerUnitUsd": 0.02,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Managed firewalls, staging, automated backups, and server stack on top of DO"
+      ],
+      "caveats": [
+        "Roughly 2x raw Droplet price in exchange for zero-ops server management."
+      ]
+    },
+    {
+      "id": "managed-vultr-hf",
+      "name": "Managed Vultr (High Frequency)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [
+        {
+          "id": "cw-vultr-1gb",
+          "label": "1 GB RAM / 1 vCPU / 1 TB Transfer",
+          "vcpu": 1,
+          "ramGb": 1,
+          "includedEgressGb": 1000,
+          "monthlyUsd": 16
+        },
+        {
+          "id": "cw-vultr-2gb",
+          "label": "2 GB RAM / 1 vCPU / 2 TB Transfer",
+          "vcpu": 1,
+          "ramGb": 2,
+          "includedEgressGb": 2000,
+          "monthlyUsd": 32
+        },
+        {
+          "id": "cw-vultr-4gb",
+          "label": "4 GB RAM / 2 vCPU / 3 TB Transfer",
+          "vcpu": 2,
+          "ramGb": 4,
+          "includedEgressGb": 3000,
+          "monthlyUsd": 64
+        },
+        {
+          "id": "cw-vultr-8gb",
+          "label": "8 GB RAM / 3 vCPU / 4 TB Transfer",
+          "vcpu": 3,
+          "ramGb": 8,
+          "includedEgressGb": 4000,
+          "monthlyUsd": 124
+        }
+      ],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "cw-vultr-egress",
+          "label": "Bandwidth Overage (NA/EU $0.01/GB)",
+          "metric": "egressGb",
+          "unitLabel": "GB",
+          "includedUnits": 1000,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": true,
+          "pricePerUnitUsd": 0.01,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "NVMe storage + $0.01/GB overage in NA/EU data centers"
+      ],
+      "caveats": [
+        "APAC regions carry higher per-GB overage than NA/EU."
+      ]
+    }
+  ]
+}

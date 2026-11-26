@@ -1,0 +1,246 @@
+{
+  "id": "auth0",
+  "slug": "auth0",
+  "name": "Auth0",
+  "category": "auth",
+  "tagline": "Enterprise identity platform with generous 25k Free tier followed by steep Essentials/Pro MAU bracket cliffs.",
+  "websiteUrl": "https://auth0.com",
+  "pricingUrl": "https://auth0.com/pricing",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Free covers up to 25,000 MAU. Paid B2C/B2B tiers reset baseline included MAU to 500 and jump across published MAU brackets (e.g. B2C Essentials 10k MAU = $700/mo; B2B Essentials 10k MAU = $2,100/mo).",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "auth0-free-to-paid-cliff",
+      "title": "The 25k Free -> Paid Feature Gate Cliff",
+      "triggerSummary": "Free includes 25,000 MAU, but unlocking paid Essentials/Pro features (Pro MFA, Log Streams, multiple Enterprise Connections) drops baseline to 500 MAU—pushing 10k MAU from $0 to $700/mo (B2C) or $2,100/mo (B2B).",
+      "impactSeverity": "high",
+      "sourceUrl": "https://auth0.com/pricing"
+    },
+    {
+      "id": "auth0-three-month-rule",
+      "title": "Three-Month Consecutive Auto-Upgrade Rule",
+      "triggerSummary": "Exceeding plan MAU or feature thresholds for 3 consecutive months triggers automatic tenant tier upgrades.",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://auth0.com/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free (Up to 25,000 MAU)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_tier_table",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 0,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "auth0-free-mau-cap",
+          "label": "Free Tier MAU Allowance (25,000 cap)",
+          "metric": "mau",
+          "unitLabel": "MAU",
+          "includedUnits": 25000,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0,
+          "creditEligible": false,
+          "hardLimitUnits": 25000
+        },
+        {
+          "kind": "linear_overage",
+          "id": "auth0-free-sso-cap",
+          "label": "Enterprise Connections (1 included)",
+          "metric": "enterpriseSsoConnections",
+          "unitLabel": "connection",
+          "includedUnits": 1,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0,
+          "creditEligible": false,
+          "hardLimitUnits": 1
+        }
+      ],
+      "featureHighlights": [
+        "25,000 MAUs and 1 Enterprise Connection at $0/mo"
+      ],
+      "caveats": [
+        "Production MFA, log streaming, and >1 Enterprise Connection require paid tiers starting at 500 MAU."
+      ]
+    },
+    {
+      "id": "b2c-essentials",
+      "name": "B2C Essentials (Bracket Table)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_tier_table",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 35,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "tiered_step_table",
+          "id": "auth0-b2c-essentials-mau",
+          "label": "B2C Essentials MAU Bracket",
+          "metric": "mau",
+          "unitLabel": "MAU",
+          "steps": [
+            { "upTo": 500, "monthlyUsd": 35 },
+            { "upTo": 1000, "monthlyUsd": 70 },
+            { "upTo": 2500, "monthlyUsd": 175 },
+            { "upTo": 5000, "monthlyUsd": 350 },
+            { "upTo": 10000, "monthlyUsd": 700 },
+            { "upTo": 20000, "monthlyUsd": 1400 }
+          ],
+          "requiresCustomQuoteAfterMax": true,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Pro MFA, org RBAC, log streaming, and separate prod/dev tenants"
+      ],
+      "caveats": [
+        "Self-serve bracket pricing scales sharply (~$70 per 1,000 MAU); >20k MAU moves to custom quotes."
+      ]
+    },
+    {
+      "id": "b2c-professional",
+      "name": "B2C Professional (Bracket Table)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_tier_table",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 240,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "tiered_step_table",
+          "id": "auth0-b2c-pro-mau",
+          "label": "B2C Professional MAU Bracket",
+          "metric": "mau",
+          "unitLabel": "MAU",
+          "steps": [
+            { "upTo": 500, "monthlyUsd": 240 },
+            { "upTo": 1000, "monthlyUsd": 240 },
+            { "upTo": 2500, "monthlyUsd": 545 },
+            { "upTo": 5000, "monthlyUsd": 1000 },
+            { "upTo": 10000, "monthlyUsd": 1600 },
+            { "upTo": 20000, "monthlyUsd": 3200 }
+          ],
+          "requiresCustomQuoteAfterMax": true,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Custom DB logins, Enterprise MFA, and enhanced attack protection"
+      ],
+      "caveats": [
+        "Starts at $240/mo even at <=1,000 MAU and jumps to $1,600/mo at 10,000 MAU."
+      ]
+    },
+    {
+      "id": "b2b-essentials",
+      "name": "B2B Essentials (3 Enterprise Connections)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_tier_table",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 150,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "tiered_step_table",
+          "id": "auth0-b2b-essentials-mau",
+          "label": "B2B Essentials MAU Bracket",
+          "metric": "mau",
+          "unitLabel": "MAU",
+          "steps": [
+            { "upTo": 500, "monthlyUsd": 150 },
+            { "upTo": 1000, "monthlyUsd": 300 },
+            { "upTo": 2500, "monthlyUsd": 700 },
+            { "upTo": 5000, "monthlyUsd": 1300 },
+            { "upTo": 10000, "monthlyUsd": 2100 }
+          ],
+          "requiresCustomQuoteAfterMax": true,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "auth0-b2b-essentials-sso",
+          "label": "Enterprise Connections (3 included)",
+          "metric": "enterpriseSsoConnections",
+          "unitLabel": "connection",
+          "includedUnits": 3,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0,
+          "creditEligible": false,
+          "hardLimitUnits": 3
+        }
+      ],
+      "featureHighlights": [
+        "Includes 3 Enterprise Connections, SCIM, and B2B organizations"
+      ],
+      "caveats": [
+        "Needs >3 Enterprise Connections -> jumps to B2B Professional ($800+/mo) or Enterprise."
+      ]
+    },
+    {
+      "id": "b2b-professional",
+      "name": "B2B Professional (5 Enterprise Connections)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_tier_table",
+      "baseMonthlyUsd": 0,
+      "minimumMonthlySpendUsd": 800,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "tiered_step_table",
+          "id": "auth0-b2b-pro-mau",
+          "label": "B2B Professional MAU Bracket",
+          "metric": "mau",
+          "unitLabel": "MAU",
+          "steps": [
+            { "upTo": 500, "monthlyUsd": 800 },
+            { "upTo": 1000, "monthlyUsd": 800 },
+            { "upTo": 2500, "monthlyUsd": 1200 },
+            { "upTo": 5000, "monthlyUsd": 1500 },
+            { "upTo": 10000, "monthlyUsd": 2400 }
+          ],
+          "requiresCustomQuoteAfterMax": true,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "auth0-b2b-pro-sso",
+          "label": "Enterprise Connections (5 included)",
+          "metric": "enterpriseSsoConnections",
+          "unitLabel": "connection",
+          "includedUnits": 5,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0,
+          "creditEligible": false,
+          "hardLimitUnits": 5
+        }
+      ],
+      "featureHighlights": [
+        "Includes 5 Enterprise Connections and advanced B2B security controls"
+      ],
+      "caveats": [
+        "High $800/mo floor makes early-stage B2B SaaS adoption expensive before revenue."
+      ]
+    }
+  ]
+}

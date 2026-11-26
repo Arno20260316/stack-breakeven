@@ -1,0 +1,137 @@
+{
+  "id": "turso",
+  "slug": "turso",
+  "name": "Turso",
+  "category": "database",
+  "tagline": "Multi-tenant libSQL / SQLite with unlimited per-tenant databases on Developer ($5.99/mo) and Scaler ($29/mo).",
+  "websiteUrl": "https://turso.tech",
+  "pricingUrl": "https://turso.tech/pricing",
+  "lastVerifiedAt": "2026-11-26",
+  "verificationNotes": "Developer ($5.99/mo monthly or $4.99/mo annual) includes unlimited DBs, 9 GB storage ($0.75/GB), 2.5B reads ($1/B), and 25M writes ($1/M). Scaler ($29/mo monthly or $24.92/mo annual) includes 24 GB ($0.50/GB), 100B reads ($0.80/B), and 100M writes ($0.80/M).",
+  "affiliate": {
+    "hasAffiliate": false,
+    "programType": "none"
+  },
+  "hiddenAssassins": [
+    {
+      "id": "turso-write-amplification",
+      "title": "Unindexed Scans & High-Churn Row Writes",
+      "triggerSummary": "Full-table scans count every scanned row against monthly row-read quotas, while frequent AI chat-state mutations hit the 25M-100M row-write cap.",
+      "impactSeverity": "medium",
+      "sourceUrl": "https://turso.tech/pricing"
+    }
+  ],
+  "plans": [
+    {
+      "id": "developer-monthly",
+      "name": "Developer (Monthly)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 5.99,
+      "minimumMonthlySpendUsd": 5.99,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "turso-dev-storage",
+          "label": "Total Database Storage (9 GB included)",
+          "metric": "databaseStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 9,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.75,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "turso-dev-reads",
+          "label": "Monthly Rows Read (2.5B included)",
+          "metric": "rowsReadBillions",
+          "unitLabel": "B rows",
+          "includedUnits": 2.5,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 1,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "turso-dev-writes",
+          "label": "Monthly Rows Written (25M included)",
+          "metric": "rowsWrittenMillions",
+          "unitLabel": "M rows",
+          "includedUnits": 25,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 1,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Unlimited databases with zero active-database surcharge (ideal for database-per-tenant SaaS)"
+      ],
+      "caveats": [
+        "Annual billing lowers Developer base fee to $4.99/mo."
+      ]
+    },
+    {
+      "id": "scaler-monthly",
+      "name": "Scaler (Monthly)",
+      "billingPeriod": "monthly",
+      "pricingConfidence": "verified_rate_card",
+      "baseMonthlyUsd": 29,
+      "minimumMonthlySpendUsd": 29,
+      "includedUsageCreditUsd": 0,
+      "computeCreditUsd": 0,
+      "computeTiers": [],
+      "rules": [
+        {
+          "kind": "linear_overage",
+          "id": "turso-scaler-storage",
+          "label": "Total Database Storage (24 GB included)",
+          "metric": "databaseStorageGb",
+          "unitLabel": "GB-mo",
+          "includedUnits": 24,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.5,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "turso-scaler-reads",
+          "label": "Monthly Rows Read (100B included)",
+          "metric": "rowsReadBillions",
+          "unitLabel": "B rows",
+          "includedUnits": 100,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.8,
+          "creditEligible": false
+        },
+        {
+          "kind": "linear_overage",
+          "id": "turso-scaler-writes",
+          "label": "Monthly Rows Written (100M included)",
+          "metric": "rowsWrittenMillions",
+          "unitLabel": "M rows",
+          "includedUnits": 100,
+          "accountPoolBonusUnits": 0,
+          "useComputeTierEgressAllowance": false,
+          "pricePerUnitUsd": 0.8,
+          "creditEligible": false
+        }
+      ],
+      "featureHighlights": [
+        "Unlimited per-tenant databases with 100B monthly reads included",
+        "40x more included reads than Developer for just $23/mo higher base"
+      ],
+      "caveats": [
+        "Annual billing lowers Scaler base fee to ~$24.92/mo ($299/yr)."
+      ]
+    }
+  ]
+}
