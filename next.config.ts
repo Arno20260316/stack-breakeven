@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  /* Disabled cacheComponents/partialPrefetching for @opennextjs/cloudflare runtime compatibility */
   turbopack: {
     rules: {
       "*.css": {
